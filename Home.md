@@ -1,3 +1,3 @@
 Welcome to the PaddleFramework-Public wiki!
 
-* [Code Signing Guide](Code-Signing)
+* [Code Signing Guide](wiki/Code-Signing)
