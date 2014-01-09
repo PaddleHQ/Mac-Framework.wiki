@@ -1,4 +1,13 @@
-When preparing to release your app, you should code sign it using your developer id. As part of this process you should ensure that all included frameworks are also code signed using your developer id.
+## Overview
+The Paddle framework is not currently code signed. However, even if this were the case, your app and all included frameworks should be code signed with your developer identity.
+
+### Why?
+Modern versions of OS X, by default, have GateKeeper enabled to only run code signed apps. This is a security setting of OS X, which makes sure any apps running on the system have not been modified after they have been built. 
+
+### What happens if my app isn't code signed properly?
+Depending on system settings, any number of problems could be encountered. Ultimately, it could result in your users not being able to run your app.
+
+### Code Signing Process
 
 After following the Paddle framework setup documentation, you should have already created a Copy Files Build Phase. You now need to create a Run Script Build Phase, which can be found under `Editor->Add Build Phase->Add Run Script Build Phase`. 
 
