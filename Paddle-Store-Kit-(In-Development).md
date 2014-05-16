@@ -126,3 +126,17 @@ When `verify` is called on a PSKReceipt object, it will call one of two delegate
 `- (void)verificationSuccess:(id)receipt;`
 `- (void)verificationFail:(id)receipt;`
 Both of these delegate methods will return the receipt object which can use the process above to double check verification.
+
+
+### Other Methods
+PSK also provides two other delegate methods to help with further implementation.
+
+#### Cancel
+Whenever a user cancels any part of the process, the delegate method `- (void)PSKDidCancel`.
+You can use this for many reasons, such as providing help to user or re-directing to a different purchase at a lower price.
+
+#### Errors
+Any errors, either PSK/Paddle specific or generic (such as lack of internet connection, etc) will be returned via the `- (void)PSKDidFailWithError:(NSError *)error` delegate method, always returning a valid NSError object.
+
+PSK/Paddle specific errors will use the domain `Paddle`, a list of error codes can be found here:
+
