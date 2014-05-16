@@ -47,18 +47,17 @@ You can also, optionally, filter the products shown by passing an array of produ
 ```
 
 When a user has made a purchase, the following delegate method will be called:
-`- (void)PSKProductPurchased:(NSDictionary *)productInfo transactionReceipt:(NSDictionary *)transactionReceipt;`
+`- (void)PSKProductPurchased:(PSKReceipt *)transactionReceipt`
 You can use this delegate method to both verify the transaction (if required) as well as deliver the product to the user.
 An example of this would be:
 ```obj-c
-	- (void)PSKProductPurchased:(NSDictionary *)productInfo transactionReceipt:(NSDictionary *)transactionReceipt {
+	- (void)PSKProductPurchased:(PSKReceipt *)transactionReceipt {
 	//See documentation section 'Verifying Receipts'
-	if ([self validReceipt:transactionReceipt]) {
-		//Receipt is valid so check product and deliver
-		if ([productInfo objectForKey:kPSKProductId] isEqualToString:@"testproductid"]) {
-			//product purchased is my testproduct so enable feature
-		}
-	}
+	
+        //Receipts contain the purchase/product id so you are able to deliver the purchase
+        if ([transactionReceipt.productId isEqualToString:@"12345.1"]) {
+            //In app purchase '1' for product '12345' has been purchased. Enable feature.
+        }
 }
 ```
 
@@ -90,7 +89,7 @@ You can request all locally stored valid receipts by calling `- (NSArray *)valid
  ```obj-c
 	PaddleStoreKit *psk = [PaddleStoreKit sharedInstance];
 	NSArray *receipts = [psk validReceipts];
-	for (NSDictionary *receipt in receipts) {
+	for (PSKReceipt *receipt in receipts) {
             //Find appropriate receipt
 
         }
@@ -100,14 +99,30 @@ You can request all locally stored valid receipts by calling `- (NSArray *)valid
 You can also request a receipt for a particular product. For example:
 ```obj-c
 	PaddleStoreKit *psk = [PaddleStoreKit sharedInstance];
-	NSDictionary *receipt = [psk receiptForProductId:@"productId"];
+	PSKReceipt *receipt = [psk receiptForProductId:@"productId"];
 ```
 
 #### Verify a receipt
-There are two options when verifying a receipt for a product purchase. We recommend taking advantage of both of these options.
+PSKReceipt objects provide you with:
+* productId (NSString) - The full product id is in the format: app_product_id.purchase_id (e.g 1234.1)
+* token (NSString) - This is the token that was generated when PSK first verified the receipt
+* userId (NSString) - This is the Paddle user_id of the purchaser. You can use this if you have user accounts in your app and would like to relate purchases to users
+* lastActivated (NSDate) - Depending on your requirements you can use this to re-verify a receipt after a period of time
 
-##### Locally
-Details will be released shortly
+```obj-c
+    receipt.delegate = self;
+    if ([[receipt token] length] != 0) {
+        NSTimeInterval diff = [[NSDate date] timeIntervalSinceDate:[receipt lastActivated]]/60;
+        //If receipt was last verified over 12 hours ago
+        if (diff > 720) {
+            [self verify];
+        } else {
+            //Deliver product
+        }  
+    }
+```
 
-##### Using the API
-Details will be released shortly
+When `verify` is called on a PSKReceipt object, it will call one of two delegate methods on completion:
+`- (void)verificationSuccess:(id)receipt;`
+`- (void)verificationFail:(id)receipt;`
+Both of these delegate methods will return the receipt object which can use the process above to double check verification.
