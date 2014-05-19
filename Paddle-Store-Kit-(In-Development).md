@@ -115,7 +115,7 @@ PSKReceipt objects provide you with:
         NSTimeInterval diff = [[NSDate date] timeIntervalSinceDate:[receipt lastActivated]]/60;
         //If receipt was last verified over 12 hours ago
         if (diff > 720) {
-            [self verify];
+            [receipt verify];
         } else {
             //Deliver product
         }  
@@ -139,4 +139,18 @@ You can use this for many reasons, such as providing help to user or re-directin
 Any errors, either PSK/Paddle specific or generic (such as lack of internet connection, etc) will be returned via the `- (void)PSKDidFailWithError:(NSError *)error` delegate method, always returning a valid NSError object.
 
 PSK/Paddle specific errors will use the domain `Paddle`, a list of error codes can be found here:
+- 100: Unable to find requested license
+- 101: Bad method call
+- 102: Bad api key
+- 103: Timestamp is too old or not valid
+- 104: License code has already been utilised
+- 105: License code is not active
+- 106: Unable to find requested activation
+- 107: You don't have permission to access this resource
+- 108: Unable to find requested product
+- 109: Provided currency is not valid
+- 110: Unable to find requested purchase
+- 111: Invalid authentication token
+- 112: Invalid verification token
+
 
