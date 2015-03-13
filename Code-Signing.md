@@ -22,14 +22,7 @@ IDENTITY="Developer ID Application: YOUR DEVELOPER ID"
 codesign --verbose --force --sign "$IDENTITY" "$LOCATION/Paddle.framework/Versions/A"
 ```
 
-Before building, ensure that signing with your `Developer ID` (not `Mac App Store`) and that the correct Team is selected. These options can be found under `General` after selecting your Target.
+Before building, ensure that signing with your `Developer ID` (or appropriate ID for MAS or non-MAS apps) and that the correct Team is selected. These options can be found under `General` after selecting your Target.
 ![Signing with Developer ID](https://s3-eu-west-1.amazonaws.com/louis-harwood/clients/Paddle/signing-developer-id.png)
  
 Build your app as usual and the Paddle framework will now be code signed along with the rest of your app.
-
-
-### Do I need to Code Sign a Paddle Wrapper app?
-If you'll be using the Paddle wrapper to implement the framework then you will still need to code sign the resulting app. The code signing process for this is identical to the above, just open the wrapper Xcode project and follow the above instructions.
-
-#### Important
-Before you 'wrap' your app, please make sure that the original app is already code signed (although you won't need to use the method above for this - just code sign as normal)
